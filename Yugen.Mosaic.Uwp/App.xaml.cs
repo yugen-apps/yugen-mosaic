@@ -1,7 +1,4 @@
-﻿using Microsoft.AppCenter;
-using Microsoft.AppCenter.Analytics;
-using Microsoft.AppCenter.Crashes;
-using Microsoft.Extensions.DependencyInjection;
+﻿using Microsoft.Extensions.DependencyInjection;
 using Serilog;
 using Serilog.Events;
 using System;
@@ -39,9 +36,6 @@ namespace Yugen.Mosaic.Uwp
 
             InitializeComponent();
             Suspending += OnSuspending;
-
-            AppCenter.Start("7df4b441-69ae-49c5-b27d-5a532f33b554",
-                   typeof(Analytics), typeof(Crashes));
         }
 
         public new static App Current => (App)Application.Current;

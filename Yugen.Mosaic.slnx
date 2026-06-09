@@ -1,0 +1,15 @@
+<Solution>
+  <Configurations>
+    <Platform Name="ARM64" />
+    <Platform Name="x64" />
+  </Configurations>
+  <Folder Name="/Docs/">
+    <File Path=".github/workflows/yugen-modsaic-cicd.yml" />
+    <File Path="README.md" />
+  </Folder>
+  <Project Path="Yugen.Mosaic.Uwp/Yugen.Mosaic.Uwp.csproj" Id="9401f9cd-f858-451c-9022-a4c1663587bb">
+    <Platform Solution="*|ARM64" Project="ARM64" />
+    <Platform Solution="*|x64" Project="x64" />
+    <Deploy />
+  </Project>
+</Solution>

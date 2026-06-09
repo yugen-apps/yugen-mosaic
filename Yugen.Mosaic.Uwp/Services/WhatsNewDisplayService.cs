@@ -1,10 +1,10 @@
-﻿using Microsoft.Toolkit.Uwp;
-using Microsoft.Toolkit.Uwp.Helpers;
+﻿using CommunityToolkit.WinUI;
 using System;
 using System.Threading.Tasks;
 using Windows.System;
 using Yugen.Mosaic.Uwp.Interfaces;
 using Yugen.Mosaic.Uwp.Views.Dialogs;
+using Yugen.Toolkit.Uwp.Helpers;
 
 namespace Yugen.Mosaic.Uwp.Services
 {
@@ -16,8 +16,8 @@ namespace Yugen.Mosaic.Uwp.Services
         {
             var dispatcherQueue = DispatcherQueue.GetForCurrentThread();
 
-            if (SystemInformation.Instance.IsAppUpdated && !isShown)
-            {
+			if (SystemInfoHelper.IsAppUpdated && !isShown)
+			{
                 isShown = true;
                 await dispatcherQueue.EnqueueAsync(async () =>
                 {

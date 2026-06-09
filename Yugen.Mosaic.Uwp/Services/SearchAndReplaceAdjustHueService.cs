@@ -1,4 +1,5 @@
 ﻿using SixLabors.ImageSharp;
+using SixLabors.ImageSharp.Advanced;
 using SixLabors.ImageSharp.PixelFormats;
 using SixLabors.ImageSharp.Processing;
 using System;
@@ -56,9 +57,9 @@ namespace Yugen.Mosaic.Uwp.Services
             {
                 Parallel.For(0, source.Height, h =>
                 {
-                    var rowSpan = source.GetPixelRowSpan(h);
+					Span<Rgba32> rowSpan = source.DangerousGetPixelRowMemory(h).Span;
 
-                    for (int w = 0; w < source.Width; w++)
+					for (int w = 0; w < source.Width; w++)
                     {
                         Rgba32 pixel = new Rgba32();
                         rowSpan[w].ToRgba32(ref pixel);

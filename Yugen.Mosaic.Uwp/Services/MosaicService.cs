@@ -1,4 +1,5 @@
 ﻿using SixLabors.ImageSharp;
+using SixLabors.ImageSharp.Advanced;
 using SixLabors.ImageSharp.PixelFormats;
 using SixLabors.ImageSharp.Processing;
 using System;
@@ -162,10 +163,10 @@ namespace Yugen.Mosaic.Uwp.Services
         private void GetTilesAverage(Image<Rgba32> masterImage)
         {
             Parallel.For(0, _tY, y =>
-            {
-                Span<Rgba32> rowSpan = masterImage.GetPixelRowSpan(y);
+			{
+				Span<Rgba32> rowSpan = masterImage.DangerousGetPixelRowMemory(y).Span;
 
-                for (var x = 0; x < _tX; x++)
+				for (var x = 0; x < _tX; x++)
                 {
                     _avgsMaster[x, y].FromRgba32(Helpers.ColorHelper.GetAverageColor(masterImage, x, y, _tileSize));
                 }

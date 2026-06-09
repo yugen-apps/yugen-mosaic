@@ -1,6 +1,5 @@
-﻿using Microsoft.AppCenter.Crashes;
-using CommunityToolkit.Mvvm.Input;
-using Microsoft.Toolkit.Uwp;
+﻿using CommunityToolkit.Mvvm.Input;
+using CommunityToolkit.WinUI;
 using SixLabors.ImageSharp;
 using SixLabors.ImageSharp.PixelFormats;
 using System;
@@ -418,9 +417,9 @@ namespace Yugen.Mosaic.Uwp.ViewModels
 
                         _mosaicService.AddTileImage(file.DisplayName, file);
                     }
-                    catch (Exception exception)
+                    catch
                     {
-                        Crashes.TrackError(exception);
+                        //Crashes.TrackError(exception);
                     }
                 });
             });

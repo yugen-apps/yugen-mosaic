@@ -1,6 +1,7 @@
 ﻿using Microsoft.Graphics.Canvas;
 using Microsoft.Graphics.Canvas.Text;
 using SixLabors.ImageSharp;
+using SixLabors.ImageSharp.Advanced;
 using SixLabors.ImageSharp.PixelFormats;
 using System;
 using System.IO;
@@ -62,9 +63,9 @@ namespace Yugen.Mosaic.Uwp.Services
 
             for (int h = 0; h < masterImage.Height; h += hRatio)
             {
-                Span<Rgba32> rowSpan = masterImage.GetPixelRowSpan(h);
+				Span<Rgba32> rowSpan = masterImage.DangerousGetPixelRowMemory(h).Span;
 
-                for (var w = 0; w < masterImage.Width; w += ratio)
+				for (var w = 0; w < masterImage.Width; w += ratio)
                 {
                     var grayColor = new L8();
                     grayColor.FromRgba32(rowSpan[w]);
